@@ -1,114 +1,120 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Árbol de los Colores · Juego Navideño</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Árbol de los Colores · Juego Navideño</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="cabecera-flex">
-    <div class="marca">
-      <span class="icono-titulo" aria-hidden="true">🎄</span>
-      <h1>El Árbol de los Colores</h1>
-    </div>
-
-    <div class="hud-flex" aria-live="polite">
-      <div class="pill-hud">Nivel: <span id="nivel">1</span> / 3</div>
-      <div class="pill-hud">Ronda: <span id="ronda">0</span> / <span id="rondasMeta">4</span></div>
-      <div class="pill-hud">Puntos: <span id="puntos">0</span></div>
-      <div class="pill-hud">Vidas: <span id="vidas">3</span> / 3</div>
-    </div>
-  </header>
-
-  <main class="tablero-grid">
-    <!-- Panel izquierdo: Patrón objetivo, temporizador y reglas -->
-    <aside class="panel-lateral">
-      <section class="bloque-patron" aria-label="Patrón a seguir">
-        <div class="cabecera-patron">
-          <h2>Patrón de colores</h2>
-          <span class="reloj-texto">Tiempo: <strong id="tiempoRestante">0.0</strong>s</span>
+    <header class="cabecera-flex">
+        <div class="marca">
+            <span class="icono-titulo" aria-hidden="true">🎄</span>
+            <h1>El Árbol de los Colores</h1>
         </div>
 
-        <div class="barra-tiempo-fondo" aria-hidden="true">
-          <div id="barraTiempo" class="barra-tiempo-relleno"></div>
+        <div class="hud-flex" aria-live="polite">
+            <div class="pill-hud">Nivel: <span id="nivel">1</span> / 3</div>
+            <div class="pill-hud">Ronda: <span id="ronda">0</span> / <span id="rondasMeta">4</span></div>
+            <div class="pill-hud">Puntos: <span id="puntos">0</span></div>
+            <div class="pill-hud">Vidas: <span id="vidas">3</span> / 3</div>
         </div>
+    </header>
 
-        <div id="patronColores" class="patron-lista" aria-label="Secuencia de colores">
-          <span class="mensaje-espera">Pulsa "Iniciar juego" para ver el patrón</span>
+<main class="tablero-grid">
+<!-- Panel izquierdo: Patrón objetivo, temporizador y reglas -->
+        <aside class="panel-lateral">
+        <section class="bloque-patron" aria-label="Patrón a seguir">
+            <div class="cabecera-patron">
+            <h2>Patrón de colores</h2>
+            <span class="reloj-texto">Tiempo: <strong id="tiempoRestante">0.0</strong>s</span>
+            </div>
+
+            <div class="barra-tiempo-fondo" aria-hidden="true">
+                <div id="barraTiempo" class="barra-tiempo-relleno"></div>
+            </div>
+
+            <div id="patronColores" class="patron-lista" aria-label="Secuencia de colores">
+                <span class="mensaje-espera">Pulsa "Iniciar juego" para ver el patrón</span>
+            </div>
+
+            <p id="estadoTurno" class="estado-turno">Listo para empezar.</p>
+        </section>
+
+        <section class="bloque-reglas">
+            <h3>Reglas</h3>
+            <ul class="lista-reglas">
+                <li>Observa el <strong>patrón</strong> de arriba y pulsa las bolas del mismo color en el árbol.</li>
+                <li>Tienes un <strong>tiempo límite</strong> para completar cada patrón: en los niveles 2 y 3 va más rápido.</li>
+                <li>Si fallas un color o se agota el tiempo, pierdes <strong>1 vida</strong> (tienes <strong>3 vidas</strong>).</li>
+                <li>Al pasar de nivel (1 → 2 y 2 → 3), si perdiste vidas <strong>recuperas +1 vida</strong>; si tienes las 3, no suma más.</li>
+            </ul>
+        </section>
+
+        <div class="controles-flex">
+            <button id="btnIniciar" class="btn btn-principal" type="button">Iniciar juego</button>
+            <button id="btnReiniciar" class="btn btn-secundario" type="button">Reiniciar</button>
         </div>
-
-        <p id="estadoTurno" class="estado-turno">Listo para empezar.</p>
-      </section>
-
-      <section class="bloque-reglas">
-        <h3>Reglas</h3>
-        <ul class="lista-reglas">
-          <li>Observa el <strong>patrón</strong> de arriba y pulsa las bolas del mismo color en el árbol.</li>
-          <li>Tienes un <strong>tiempo límite</strong> para completar cada patrón: en los niveles 2 y 3 va más rápido.</li>
-          <li>Si fallas un color o se agota el tiempo, pierdes <strong>1 vida</strong> (tienes <strong>3 vidas</strong>).</li>
-          <li>Al pasar de nivel (1 → 2 y 2 → 3), si perdiste vidas <strong>recuperas +1 vida</strong>; si tienes las 3, no suma más.</li>
-        </ul>
-      </section>
-
-      <div class="controles-flex">
-        <button id="btnIniciar" class="btn btn-principal" type="button">Iniciar juego</button>
-        <button id="btnReiniciar" class="btn btn-secundario" type="button">Reiniciar</button>
-      </div>
-    </aside>
+        </aside>
 
     <!-- Escenario navideño con montaña nevada y árbol interactivo -->
     <section class="escenario-navidad" aria-label="Montaña nevada y árbol de Navidad">
-      <div class="cielo-estrellado" aria-hidden="true"></div>
-      <div class="montana-lejana" aria-hidden="true"></div>
-      <div class="montana-cercana" aria-hidden="true"></div>
-      <div class="suelo-nieve" aria-hidden="true"></div>
+        <div class="cielo-estrellado" aria-hidden="true"></div>
+        <div class="montana-lejana" aria-hidden="true"></div>
+        <div class="montana-cercana" aria-hidden="true"></div>
+        <div class="suelo-nieve" aria-hidden="true"></div>
+        <div class="nieve-cayendo" aria-hidden="true"></div>
 
-      <div class="arbol-contenedor" role="group" aria-label="Bolas de colores del árbol de Navidad">
+        <div class="arbol-contenedor" role="group" aria-label="Bolas de colores del árbol de Navidad">
         <div class="estrella-punta" aria-hidden="true">⭐</div>
 
         <div class="copa-arbol">
-          <div class="rama rama-1"></div>
-          <div class="rama rama-2"></div>
-          <div class="rama rama-3"></div>
-          <div class="tronco"></div>
+            <div class="rama rama-1"></div>
+            <div class="rama rama-2"></div>
+            <div class="rama rama-3"></div>
+            <div class="tronco"></div>
 
-          <!-- 6 bolas de los colores indicados: verde, rojo, amarillo, rosa, morado, azul -->
-          <button class="bola-color" data-color="verde" aria-label="Color verde" type="button" style="--x: 50%; --y: 23%; --color-bola: #22c55e; --glow: rgba(34, 197, 94, 0.85);"></button>
-          <button class="bola-color" data-color="rojo" aria-label="Color rojo" type="button" style="--x: 37%; --y: 41%; --color-bola: #ef4444; --glow: rgba(239, 68, 68, 0.85);"></button>
-          <button class="bola-color" data-color="amarillo" aria-label="Color amarillo" type="button" style="--x: 63%; --y: 41%; --color-bola: #facc15; --glow: rgba(250, 204, 21, 0.85);"></button>
-          <button class="bola-color" data-color="rosa" aria-label="Color rosa" type="button" style="--x: 29%; --y: 62%; --color-bola: #ec4899; --glow: rgba(236, 72, 153, 0.85);"></button>
-          <button class="bola-color" data-color="morado" aria-label="Color morado" type="button" style="--x: 50%; --y: 65%; --color-bola: #a855f7; --glow: rgba(168, 85, 247, 0.85);"></button>
-          <button class="bola-color" data-color="azul" aria-label="Color azul" type="button" style="--x: 71%; --y: 62%; --color-bola: #3b82f6; --glow: rgba(59, 130, 246, 0.85);"></button>
+            <!-- 6 bolas de los colores indicados: verde, rojo, amarillo, rosa, morado, azul -->
+            <button class="bola-color" data-color="verde" aria-label="Color verde" type="button" style="--x: 50%; --y: 23%; --color-bola: #22c55e; --glow: rgba(34, 197, 94, 0.85);"></button>
+            <button class="bola-color" data-color="rojo" aria-label="Color rojo" type="button" style="--x: 37%; --y: 41%; --color-bola: #ef4444; --glow: rgba(239, 68, 68, 0.85);"></button>
+            <button class="bola-color" data-color="amarillo" aria-label="Color amarillo" type="button" style="--x: 63%; --y: 41%; --color-bola: #facc15; --glow: rgba(250, 204, 21, 0.85);"></button>
+            <button class="bola-color" data-color="rosa" aria-label="Color rosa" type="button" style="--x: 29%; --y: 62%; --color-bola: #ec4899; --glow: rgba(236, 72, 153, 0.85);"></button>
+            <button class="bola-color" data-color="morado" aria-label="Color morado" type="button" style="--x: 50%; --y: 65%; --color-bola: #a855f7; --glow: rgba(168, 85, 247, 0.85);"></button>
+            <button class="bola-color" data-color="azul" aria-label="Color azul" type="button" style="--x: 71%; --y: 62%; --color-bola: #3b82f6; --glow: rgba(59, 130, 246, 0.85);"></button>
+            <button class="bola-color" data-color="naranja" aria-label="Color naranja" type="button" style="--x: 40%; --y: 20%; --color-bola: #f97316; --glow: rgba(249, 115, 22, 0.85);"></button>
+            <button class="bola-color" data-color="burdeos" aria-label="Color burdeos" type="button" style="--x: 60%; --y: 20%; --color-bola: #0ea5e9; --glow: rgba(14, 165, 233, 0.85);"></button>
+            </div>
         </div>
-      </div>
 
-      <!-- Leyenda visual rápida de los 6 colores -->
-      <div class="leyenda-colores" aria-hidden="true">
-        <span><i style="background:#22c55e"></i>Verde</span>
-        <span><i style="background:#ef4444"></i>Rojo</span>
-        <span><i style="background:#facc15"></i>Amarillo</span>
-        <span><i style="background:#ec4899"></i>Rosa</span>
-        <span><i style="background:#a855f7"></i>Morado</span>
-        <span><i style="background:#3b82f6"></i>Azul</span>
-      </div>
+        <!-- Leyenda visual rápida de los 6 colores -->
+        <div class="leyenda-colores" aria-hidden="true">
+            <span><i style="background:#22c55e"></i>Verde</span>
+            <span><i style="background:#ef4444"></i>Rojo</span>
+            <span><i style="background:#facc15"></i>Amarillo</span>
+            <span><i style="background:#ec4899"></i>Rosa</span>
+            <span><i style="background:#a855f7"></i>Morado</span>
+            <span><i style="background:#3b82f6"></i>Azul</span>
+            <span><i style="background:#f97316"></i>Naranja</span>
+            <span><i style="background:#0ea5e9"></i>Burdeos</span>
+        </div>
 
-      <!-- Pantalla de inicio / victoria / derrota -->
-      <div id="overlay" class="overlay-pantalla">
-        <h2 id="overlayTitulo">¡Ilumina el Árbol de Navidad!</h2>
-        <p id="overlayTexto">
-          Repite el patrón de colores en el árbol antes de que se acabe el tiempo. Supera los <strong>3 niveles</strong> con tus <strong>3 vidas</strong>.
-        </p>
-        <button id="btnOverlayAccion" class="btn btn-principal" type="button">Comenzar partida</button>
-      </div>
+        <!-- Pantalla de inicio / victoria / derrota -->
+        <div id="overlay" class="overlay-pantalla">
+            <h2 id="overlayTitulo">¡Ilumina el Árbol de Navidad!</h2>
+            <p id="overlayTexto">
+                Repite el patrón de colores en el árbol antes de que se acabe el tiempo. Supera los <strong>3 niveles</strong> con tus <strong>3 vidas</strong>.
+            </p>
+            <button id="btnOverlayAccion" class="btn btn-principal" type="button">Comenzar partida</button>
+        </div>
     </section>
-  </main>
+</main>
 
-  <footer class="pie-flex">
-    <span>Jornada de Interciclo · El Árbol de los Colores</span>
-    <span>3 Niveles · 3 Vidas · 6 Colores Navideños</span>
-  </footer>
+    <footer class="pie-flex">
+        <span>Jornada de Interciclo · El Árbol de los Colores</span>
+        <span>3 Niveles · 3 Vidas · 6 Colores Navideños</span>
+    </footer>
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
