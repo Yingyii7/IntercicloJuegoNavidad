@@ -2,7 +2,7 @@
     --fondo-noche: #07131d;
     --fondo-panel: #102433;
     --texto-principal: #f8fafc;
-    --texto-secundario: #e2e8f0;
+    --texto-secundario: #cbd5e1;
     --acento-dorado: #fbbf24;
     --acento-rojo: #dc2626;
     --acento-verde: #16a34a;
@@ -17,26 +17,13 @@
 
 body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(180deg, #050d14 0%, #0c2030 100%);
+    background: radial-gradient(circle at top, #0f293d 0%, #050d14 75%);
     color: var(--texto-principal);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* Animación 1 (@keyframes): resplandor y giro suave de la estrella de la punta */
-@keyframes brilloEstrella {
-    0%, 100% {
-        transform: translateX(-50%) scale(1) rotate(0deg);
-        filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.85));
-    }
-    50% {
-        transform: translateX(-50%) scale(1.16) rotate(8deg);
-        filter: drop-shadow(0 0 24px rgba(254, 240, 138, 1));
-    }
-}
-
-/* Animación 2 (@keyframes): sacudida corta al fallar un color o acabar el tiempo */
 @keyframes pulsoError {
     0%, 100% {
         transform: translateX(0);
@@ -49,7 +36,6 @@ body {
     }
 }
 
-/* Animación 3 (@keyframes): nieve cayendo suavemente sobre el escenario */
 @keyframes caerNieve {
     0% {
         background-position: 0px 0px, 30px -50px, 75px -90px;
@@ -59,7 +45,6 @@ body {
     }
 }
 
-/* Cabecera con Flexbox */
 .cabecera-flex {
     display: flex;
     flex-wrap: wrap;
@@ -67,8 +52,10 @@ body {
     align-items: center;
     gap: 1rem;
     padding: 1rem 1.8rem;
-    background-color: rgba(16, 36, 51, 0.95);
-    border-bottom: 1px solid var(--borde-suave);
+    background: rgba(13, 31, 45, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 .marca {
@@ -79,10 +66,14 @@ body {
 
 .icono-titulo {
     font-size: 1.7rem;
+    filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.5));
 }
 
 .cabecera-flex h1 {
     font-size: 1.45rem;
+    background: linear-gradient(90deg, #ffffff 0%, #fde68a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .hud-flex {
@@ -92,21 +83,28 @@ body {
 }
 
 .pill-hud {
-    background-color: var(--fondo-noche);
-    border: 1px solid var(--borde-suave);
+    background: linear-gradient(145deg, rgba(7, 19, 29, 0.9), rgba(16, 38, 54, 0.9));
+    border: 1px solid rgba(251, 191, 36, 0.28);
     border-radius: 999px;
     padding: 0.42rem 0.9rem;
     font-weight: 600;
     font-size: 0.95rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    color: var(--texto-secundario);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill-hud span {
+    color: var(--acento-dorado);
+    font-weight: 700;
 }
 
 .pill-hud:hover {
     transform: translateY(-2px);
     border-color: var(--acento-dorado);
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.2);
 }
 
-/* Diseño principal con CSS Grid */
 .tablero-grid {
     flex: 1;
     display: grid;
@@ -124,16 +122,17 @@ body {
     }
 }
 
-/* Panel lateral */
 .panel-lateral {
-    background-color: var(--fondo-panel);
-    border: 1px solid var(--borde-suave);
+    background: linear-gradient(165deg, rgba(18, 41, 58, 0.92) 0%, rgba(10, 24, 36, 0.96) 100%);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     padding: 1.35rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1.25rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .bloque-patron {
@@ -156,6 +155,7 @@ body {
 .cabecera-patron h2 {
     font-size: 1.15rem;
     color: var(--acento-dorado);
+    letter-spacing: 0.02em;
 }
 
 .reloj-texto {
@@ -163,26 +163,32 @@ body {
     color: var(--texto-secundario);
 }
 
+.reloj-texto strong {
+    color: #ffffff;
+}
+
 .barra-tiempo-fondo {
     width: 100%;
     height: 10px;
-    background-color: var(--fondo-noche);
+    background-color: rgba(5, 13, 20, 0.85);
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid var(--borde-suave);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .barra-tiempo-relleno {
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.4);
     transition: width 0.1s linear;
 }
 
 .patron-lista {
     min-height: 64px;
-    background-color: var(--fondo-noche);
-    border: 1px solid var(--borde-suave);
+    background: radial-gradient(circle at center, rgba(13, 32, 48, 0.9) 0%, rgba(6, 16, 25, 0.95) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.2);
     border-radius: 12px;
     padding: 0.75rem;
     display: flex;
@@ -190,6 +196,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .mensaje-espera {
@@ -202,13 +209,13 @@ body {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.85);
     box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.45), 0 3px 8px rgba(0, 0, 0, 0.45);
     transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ficha-patron.completada {
-    opacity: 0.38;
+    opacity: 0.35;
     transform: scale(0.85);
 }
 
@@ -219,7 +226,7 @@ body {
 
 .estado-turno {
     font-size: 0.92rem;
-    color: var(--texto-secundario);
+    color: #fde68a;
     min-height: 1.3rem;
 }
 
@@ -227,6 +234,7 @@ body {
     font-size: 1rem;
     color: var(--acento-dorado);
     margin-bottom: 0.55rem;
+    letter-spacing: 0.02em;
 }
 
 .lista-reglas {
@@ -240,10 +248,19 @@ body {
 }
 
 .lista-reglas li {
-    background-color: rgba(7, 19, 29, 0.6);
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.08) 0%, rgba(7, 19, 29, 0.55) 100%);
     padding: 0.55rem 0.7rem;
     border-radius: 8px;
     border-left: 3px solid var(--acento-dorado);
+    transition: background 0.2s ease;
+}
+
+.lista-reglas li:hover {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.14) 0%, rgba(7, 19, 29, 0.65) 100%);
+}
+
+.lista-reglas strong {
+    color: #ffffff;
 }
 
 .controles-flex {
@@ -260,11 +277,12 @@ body {
     font-size: 0.98rem;
     font-weight: 700;
     color: #ffffff;
-    transition: transform 0.18s ease, background-color 0.25s ease, opacity 0.25s ease;
+    transition: transform 0.18s ease, filter 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn:hover {
     transform: translateY(-2px);
+    filter: brightness(1.1);
 }
 
 .btn:active {
@@ -272,22 +290,15 @@ body {
 }
 
 .btn-principal {
-    background-color: var(--acento-rojo);
-}
-
-.btn-principal:hover {
-    background-color: #b91c1c;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .btn-secundario {
-    background-color: var(--acento-verde);
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.btn-secundario:hover {
-    background-color: #15803d;
-}
-
-/* Escenario navideño con imagen de fondo desde img/ */
 .escenario-navidad {
     position: relative;
     overflow: hidden;
@@ -306,6 +317,7 @@ body {
     align-items: center;
     justify-content: flex-end;
     padding: 1.2rem 1.5rem 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 
 .nieve-cayendo {
@@ -322,14 +334,14 @@ body {
     animation: caerNieve 7s linear infinite;
 }
 
-/* Árbol de Navidad más realista con 5 niveles de ramas y nieve en las puntas */
 .arbol-contenedor {
     position: relative;
-    width: 420px;
+    aspect-ratio: 3 / 4;
+    width: auto;
+    height: min(470px, 68vh);
     max-width: 96%;
-    height: 465px;
     z-index: 3;
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.1rem;
 }
 
 .sombra-arbol-suelo {
@@ -337,113 +349,31 @@ body {
     bottom: 2px;
     left: 50%;
     transform: translateX(-50%);
-    width: 280px;
-    height: 32px;
+    width: 62%;
+    height: 24px;
     border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(5, 18, 30, 0.78) 0%, rgba(5, 18, 30, 0) 75%);
+    background: radial-gradient(ellipse at center, rgba(6, 20, 34, 0.72) 0%, rgba(6, 20, 34, 0) 75%);
     pointer-events: none;
     z-index: 1;
 }
 
-.estrella-punta {
+.imagen-arbol {
     position: absolute;
-    top: -16px;
-    left: 50%;
-    font-size: 3rem;
-    z-index: 5;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
     pointer-events: none;
-    animation: brilloEstrella 2.2s ease-in-out infinite;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
 }
 
 .copa-arbol {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-}
-
-.rama {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
-.rama-1 {
-    top: 26px;
-    border-left: 72px solid transparent;
-    border-right: 72px solid transparent;
-    border-bottom: 92px solid #1b6b3a;
-    filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.38));
-}
-
-.rama-2 {
-    top: 84px;
-    border-left: 104px solid transparent;
-    border-right: 104px solid transparent;
-    border-bottom: 108px solid #175c32;
-    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.42));
-}
-
-.rama-3 {
-    top: 148px;
-    border-left: 138px solid transparent;
-    border-right: 138px solid transparent;
-    border-bottom: 120px solid #134d2a;
-    filter: drop-shadow(0 7px 9px rgba(0, 0, 0, 0.45));
-}
-
-.rama-4 {
-    top: 214px;
-    border-left: 172px solid transparent;
-    border-right: 172px solid transparent;
-    border-bottom: 132px solid #0f3e22;
-    filter: drop-shadow(0 8px 11px rgba(0, 0, 0, 0.48));
-}
-
-.rama-5 {
-    top: 282px;
-    border-left: 204px solid transparent;
-    border-right: 204px solid transparent;
-    border-bottom: 136px solid #0b3019;
-    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
-}
-
-/* Pequeños detalles de nieve espolvoreada en el árbol */
-.nieve-ramas {
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    background:
-        radial-gradient(circle at 46% 24%, rgba(255, 255, 255, 0.55) 0%, transparent 9%),
-        radial-gradient(circle at 56% 36%, rgba(255, 255, 255, 0.45) 0%, transparent 11%),
-        radial-gradient(circle at 37% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 10%),
-        radial-gradient(circle at 64% 62%, rgba(255, 255, 255, 0.42) 0%, transparent 12%),
-        radial-gradient(circle at 31% 74%, rgba(255, 255, 255, 0.48) 0%, transparent 11%),
-        radial-gradient(circle at 69% 76%, rgba(255, 255, 255, 0.45) 0%, transparent 10%);
-}
-
-/* Tronco de madera con veta oscura/clara apoyado en la nieve */
-.tronco {
-    position: absolute;
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 64px;
-    height: 62px;
-    background:
-        repeating-linear-gradient(
-        90deg,
-        rgba(25, 12, 4, 0.45) 0px,
-        rgba(25, 12, 4, 0.45) 3px,
-        transparent 3px,
-        transparent 11px
-        ),
-        linear-gradient(90deg, #341908 0%, #683615 38%, #82471e 58%, #2e1506 100%);
-    border-radius: 2px 2px 7px 7px;
-    box-shadow: inset 0 7px 12px rgba(0, 0, 0, 0.55), 0 5px 10px rgba(0, 0, 0, 0.5);
-    pointer-events: none;
+    z-index: 3;
 }
 
 .bola-color {
@@ -451,63 +381,27 @@ body {
     top: var(--y);
     left: var(--x);
     transform: translate(-50%, -50%);
-    width: 46px;
-    height: 46px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 14%, transparent 32%),
-        radial-gradient(circle at 35% 32%, var(--color-claro) 0%, var(--color-bola) 52%, var(--color-oscuro) 100%);
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    box-shadow:
-        inset -5px -6px 10px rgba(0, 0, 0, 0.45),
-        inset 3px 3px 7px rgba(255, 255, 255, 0.35),
-        0 6px 12px rgba(0, 0, 0, 0.45),
-        0 0 12px var(--glow);
+    background: transparent;
+    border: 2px solid transparent;
     cursor: pointer;
-    z-index: 3;
-    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.bola-color::before {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 12px;
-    height: 7px;
-    border-radius: 3px 3px 1px 1px;
-    background: linear-gradient(90deg, #9ca3af 0%, #f3f4f6 48%, #6b7280 100%);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-    pointer-events: none;
-}
-
-.bola-color::after {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    border: 1.5px solid #e5e7eb;
-    pointer-events: none;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .bola-color:hover {
-    transform: translate(-50%, -50%) scale(1.15);
-    box-shadow:
-        inset -5px -6px 10px rgba(0, 0, 0, 0.4),
-        0 8px 16px rgba(0, 0, 0, 0.5),
-        0 0 22px var(--glow);
+    transform: translate(-50%, -50%) scale(1.14);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 15px var(--glow);
 }
 
 .bola-color:active,
 .bola-color.pulsada {
-    transform: translate(-50%, -50%) scale(1.26);
-    box-shadow: 0 0 26px #ffffff, 0 0 22px var(--glow);
-    filter: brightness(1.22);
+    transform: translate(-50%, -50%) scale(1.2);
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: #ffffff;
+    box-shadow: 0 0 22px #ffffff, 0 0 18px var(--glow);
 }
 
 .leyenda-colores {
@@ -538,7 +432,6 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.75);
 }
 
-/* Overlay inicial semi-transparente para apreciar el paisaje y el árbol */
 .overlay-pantalla {
     position: absolute;
     inset: 0;
@@ -586,6 +479,6 @@ body {
     padding: 0.85rem 1.8rem;
     font-size: 0.85rem;
     color: var(--texto-secundario);
-    background-color: rgba(16, 36, 51, 0.85);
-    border-top: 1px solid var(--borde-suave);
+    background-color: rgba(13, 31, 45, 0.85);
+    border-top: 1px solid rgba(251, 191, 36, 0.2);
 }

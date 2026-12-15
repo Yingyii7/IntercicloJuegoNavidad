@@ -1,26 +1,24 @@
 const COLORES_HEX = {
     verde: "#22c55e",
-    rojo: "#ef4444",
+    rojo: "#e11d1d",
     amarillo: "#facc15",
     naranja: "#f97316",
-    rosa: "#ec4899",
-    morado: "#a855f7",
+    rosa: "#f472b6",
     azul: "#3b82f6",
-    burdeos: "#be185d",
+    morado: "#a855f7",
+    burdeo: "#6b0f24"
 };
 
 const NOMBRES_COLOR = Object.keys(COLORES_HEX);
 const MAX_VIDAS = 3;
 const TOTAL_NIVELES = 3;
 
-// Configuración por nivel: rondas a superar, longitud del patrón y segundos límite por patrón
 const CONFIG_NIVELES = {
     1: { rondas: 4, longitudPatron: 3, tiempoPorPatron: 7.5 },
     2: { rondas: 5, longitudPatron: 4, tiempoPorPatron: 6.5 },
     3: { rondas: 6, longitudPatron: 5, tiempoPorPatron: 5.5 }
 };
 
-// Elementos del DOM
 const nivelEl = document.getElementById("nivel");
 const rondaEl = document.getElementById("ronda");
 const rondasMetaEl = document.getElementById("rondasMeta");
@@ -40,7 +38,6 @@ const overlayTituloEl = document.getElementById("overlayTitulo");
 const overlayTextoEl = document.getElementById("overlayTexto");
 const bolasBotones = document.querySelectorAll(".bola-color");
 
-// Estado del juego
 let nivel = 1;
 let rondaActual = 0;
 let puntos = 0;
@@ -57,15 +54,15 @@ let timeoutSiguiente = null;
 
 function actualizarHUD() {
     const cfg = CONFIG_NIVELES[nivel];
-        nivelEl.textContent = nivel;
-        rondaEl.textContent = rondaActual;
-        rondasMetaEl.textContent = cfg.rondas;
-        puntosEl.textContent = puntos;
-        vidasEl.textContent = vidas;
-        tiempoRestanteEl.textContent = Math.max(0, tiempoRestante).toFixed(1);
+    nivelEl.textContent = nivel;
+    rondaEl.textContent = rondaActual;
+    rondasMetaEl.textContent = cfg.rondas;
+    puntosEl.textContent = puntos;
+    vidasEl.textContent = vidas;
+    tiempoRestanteEl.textContent = Math.max(0, tiempoRestante).toFixed(1);
 
     const porcentaje = Math.max(0, Math.min(100, (tiempoRestante / tiempoLimiteRonda) * 100));
-        barraTiempoEl.style.width = `${porcentaje}%`;
+    barraTiempoEl.style.width = `${porcentaje}%`;
 }
 
 function detenerTimers() {
@@ -133,9 +130,9 @@ function iniciarRelojRonda() {
         actualizarHUD();
 
         if (tiempoRestante <= 0) {
-        tiempoRestante = 0;
-        actualizarHUD();
-        manejarFallo("¡Se acabó el tiempo para este patrón!");
+            tiempoRestante = 0;
+            actualizarHUD();
+            manejarFallo("¡Se acabó el tiempo para este patrón!");
         }
     }, pasoMs);
 }
@@ -164,9 +161,9 @@ function manejarFallo(motivo) {
         vidas = 0;
         actualizarHUD();
         mostrarOverlay(
-        "¡Te quedaste sin vidas!",
-        `${motivo} Has llegado al <strong>Nivel ${nivel}</strong> y conseguido <strong>${puntos} puntos</strong>.`,
-        "Jugar de nuevo"
+            "¡Te quedaste sin vidas!",
+            `${motivo} Has llegado al <strong>Nivel ${nivel}</strong> y conseguido <strong>${puntos} puntos</strong>.`,
+            "Jugar de nuevo"
         );
         return;
     }
@@ -177,17 +174,16 @@ function manejarFallo(motivo) {
     }, 1100);
 }
 
-    function avanzarNivelSiCorresponde() {
+function avanzarNivelSiCorresponde() {
     const cfg = CONFIG_NIVELES[nivel];
     if (rondaActual < cfg.rondas) {
         estadoTurnoEl.textContent = "¡Patrón completado! Preparando siguiente...";
         timeoutSiguiente = setTimeout(() => {
-        if (juegoActivo) prepararRonda();
+            if (juegoActivo) prepararRonda();
         }, 750);
         return;
     }
 
-    // Se ha completado el nivel actual
     detenerTimers();
     esperandoSiguienteRonda = true;
 
@@ -196,26 +192,18 @@ function manejarFallo(motivo) {
         nivel += 1;
         rondaActual = 0;
 
-    // Regla solicitada: si perdió vidas (tiene menos de 3), suma +1 vida al pasar de nivel
-    let mensajeVida = "Tenías las 3 vidas completas, no se añaden vidas extra.";
-    if (vidas < MAX_VIDAS) {
-        vidas += 1;
-        mensajeVida = `¡Recuperaste +1 vida! Ahora tienes ${vidas} vida(s).`;
-    }
-
-    actualizarHUD();
-    mostrarOverlay(
-        `¡Nivel ${nivelAnterior} superado! Pasas al Nivel ${nivel}`,
-        `${mensajeVida} En el <strong>Nivel ${nivel}</strong> los patrones son más rápidos y largos.`,
-        `Empezar Nivel ${nivel}`
-    );
+        actualizarHUD();
+        mostrarOverlay(
+            `¡Nivel ${nivelAnterior} superado! Pasas al Nivel ${nivel}`,
+            `En el <strong>Nivel ${nivel}</strong> los patrones son más rápidos y largos.`,
+            `Empezar Nivel ${nivel}`
+        );
     } else {
-    // Completó el Nivel 3
-    mostrarOverlay(
-        "¡Felicidades! ¡Completaste los 3 niveles!",
-        `Has iluminado el árbol en todos los niveles con <strong>${puntos} puntos</strong> y <strong>${vidas} vida(s)</strong> restantes.`,
-        "Volver a jugar"
-    );
+        mostrarOverlay(
+            "¡Felicidades! ¡Completaste los 3 niveles!",
+            `Has iluminado el árbol en todos los niveles con <strong>${puntos} puntos</strong> y <strong>${vidas} vida(s)</strong> restantes.`,
+            "Volver a jugar"
+        );
     }
 }
 
@@ -230,7 +218,6 @@ function manejarPulsacionColor(colorPulsado) {
         return;
     }
 
-  // Acierto en el paso actual
     indicePaso += 1;
     puntos += 10 * nivel;
     renderizarPatron();
@@ -263,15 +250,14 @@ function comenzarPartidaCompleta() {
 }
 
 function continuarTrasOverlay() {
-    // Si el juego estaba en curso y el overlay era de cambio de nivel (nivel > 1 y juegoActivo era false)
     if (nivel > 1 && vidas > 0 && rondaActual === 0 && !overlayEl.classList.contains("oculta")) {
         const estabaGanado = nivel === TOTAL_NIVELES && puntos > 0 && rondaActual === 0 && btnOverlayAccion.textContent === "Volver a jugar";
         if (!estabaGanado && btnOverlayAccion.textContent.startsWith("Empezar Nivel")) {
-        juegoActivo = true;
-        overlayEl.classList.add("oculta");
-        actualizarHUD();
-        prepararRonda();
-        return;
+            juegoActivo = true;
+            overlayEl.classList.add("oculta");
+            actualizarHUD();
+            prepararRonda();
+            return;
         }
     }
     comenzarPartidaCompleta();
